@@ -1,0 +1,289 @@
+/* ==========================================================================
+   ADAPT 9.0 — Living World, Boss Battles, Core Capsules, Accent Themes,
+   30-Day Arc Track, AI Briefing, Talk-Me-Down Reset & Sound Mixer
+   GPU-composited only (transform + opacity). Full Dark + Apple Light support.
+   ========================================================================== */
+
+/* ---------- Unlockable UI Accent Palettes ---------- */
+html[data-accent="emerald"] { --accent: #34d399; --accent-hover: #6ee7b7; --v6-cyan: #34d399; --accent-dim: rgba(52, 211, 153, 0.14); --accent-glow: rgba(52, 211, 153, 0.28); }
+html[data-accent="indigo"]  { --accent: #818cf8; --accent-hover: #a5b4fc; --v6-cyan: #818cf8; --accent-dim: rgba(129, 140, 248, 0.16); --accent-glow: rgba(129, 140, 248, 0.3); }
+html[data-accent="crimson"] { --accent: #fb7185; --accent-hover: #fda4af; --v6-cyan: #fb7185; --accent-dim: rgba(251, 113, 133, 0.15); --accent-glow: rgba(251, 113, 133, 0.28); }
+html[data-accent="gold"]    { --accent: #fbbf24; --accent-hover: #fcd34d; --v6-cyan: #fbbf24; --accent-dim: rgba(251, 191, 36, 0.15); --accent-glow: rgba(251, 191, 36, 0.3); }
+
+/* Keep strong WCAG contrast in Apple-Mac Light mode even with custom accents */
+html[data-theme="light"][data-accent="emerald"] { --accent: #059669; --accent-hover: #047857; }
+html[data-theme="light"][data-accent="indigo"]  { --accent: #4f46e5; --accent-hover: #4338ca; }
+html[data-theme="light"][data-accent="crimson"] { --accent: #e11d48; --accent-hover: #be123c; }
+html[data-theme="light"][data-accent="gold"]    { --accent: #b45309; --accent-hover: #92400e; }
+
+/* ---------- Living Character Arena Skyboxes ---------- */
+body[data-arena="rooftop"] .avatar-stage {
+  background: radial-gradient(circle at 50% 25%, rgba(99, 102, 241, 0.28), rgba(15, 23, 42, 0.92) 60%, #05070e 100%) !important;
+}
+body[data-arena="dawn"] .avatar-stage {
+  background: radial-gradient(circle at 50% 80%, rgba(251, 191, 36, 0.26), rgba(244, 114, 182, 0.14) 48%, #0d111d 100%) !important;
+}
+body[data-arena="void"] .avatar-stage {
+  background: radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.28), rgba(0, 212, 255, 0.12) 48%, #020308 100%) !important;
+}
+
+/* ---------- Floating Echo Core Companion beside 3D Character ---------- */
+.v9-echo-orb {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--accent) 52%, transparent 100%);
+  box-shadow: 0 0 20px var(--accent);
+  animation: v9-echo-float 3.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 6;
+}
+@keyframes v9-echo-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.92); }
+  50% { transform: translate3d(-4px, -8px, 0) scale(1.08); }
+}
+
+/* ---------- Fix subnav clickability & horizontal polish ---------- */
+.app-subnav {
+  pointer-events: auto !important;
+  overflow: visible !important;
+}
+.app-subnav-scroll {
+  pointer-events: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.subnav-pill {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto !important;
+}
+
+/* Keep the single bottom Command Dock compact & never blocking content */
+.v6-cmd-dock {
+  z-index: 170 !important;
+  gap: 3px !important;
+  padding: 5px !important;
+}
+.v6-dock-btn {
+  padding: 8px 11px !important;
+  font-size: 0.76rem !important;
+}
+@media (max-width: 480px) {
+  .v6-cmd-dock {
+    width: calc(100vw - 16px);
+    justify-content: space-between;
+  }
+  .v6-dock-btn {
+    padding: 7px 8px !important;
+    font-size: 0.72rem !important;
+  }
+}
+
+/* ---------- v9 Cards, Boss HP Bar, 30-Day Arc Track ---------- */
+.v9-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 10px;
+}
+html[data-theme="light"] .v9-card {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #1d1d1f;
+}
+
+.v9-hp-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  margin: 8px 0 6px;
+}
+.v9-hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f43f5e, #fb923c, #fbbf24);
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="light"] .v9-hp-track {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.v9-arc-track {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+.v9-arc-node {
+  aspect-ratio: 1 / 1;
+  border-radius: 7px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+}
+.v9-arc-node.done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04060b;
+}
+.v9-arc-node.reward {
+  border-style: dashed;
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+html[data-theme="light"] .v9-arc-node {
+  background: #e8e8ed;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #6e6e73;
+}
+html[data-theme="light"] .v9-arc-node.done {
+  color: #ffffff;
+}
+
+/* ---------- Mystery Core Capsule ---------- */
+.v9-capsule-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(168, 85, 247, 0.18));
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.v9-capsule-btn:hover:not(:disabled) { transform: scale(1.02); }
+.v9-capsule-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+html[data-theme="light"] .v9-capsule-btn {
+  color: #1d1d1f;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(0, 113, 227, 0.12));
+}
+
+/* ---------- Accent Swatches ---------- */
+.v9-swatch-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.v9-swatch {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.v9-swatch.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.v9-swatch:disabled { opacity: 0.42; cursor: not-allowed; }
+.v9-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ---------- Talk Me Down Fullscreen Reset Overlay ---------- */
+.v9-reset-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 340;
+  background: rgba(4, 6, 11, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  color: #f8fafc;
+}
+html[data-theme="light"] .v9-reset-overlay {
+  background: rgba(255, 255, 255, 0.97);
+  color: #1d1d1f;
+}
+.v9-reset-overlay.hidden { display: none; }
+.v9-breath-circle {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: radial-gradient(circle, var(--accent-dim), transparent 72%);
+  margin: 22px 0;
+  animation: v9-breath-slow 6s ease-in-out infinite;
+}
+@keyframes v9-breath-slow {
+  0%, 100% { transform: scale(0.84); opacity: 0.75; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+/* ---------- Patch Notes & Morning Ignition Banner ---------- */
+.v9-patch-line {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 0.79rem;
+  margin-bottom: 5px;
+}
+.v9-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.v9-tag.buff { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+.v9-tag.nerf { background: rgba(251, 113, 133, 0.18); color: #fb7185; }
+.v9-tag.skill { background: rgba(0, 212, 255, 0.18); color: #38bdf8; }
+html[data-theme="light"] .v9-tag.buff { color: #059669; }
+html[data-theme="light"] .v9-tag.nerf { color: #e11d48; }
+html[data-theme="light"] .v9-tag.skill { color: #0071e3; }
+
+/* Sound Mixer Sliders */
+.v9-mixer-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+}
+.v9-mixer-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* Sheet tabs compact 5-column for v9 (Core, Coach, Arena, Boss, Rewards) */
+.v6-sheet-tabs.v9-tabs-5 {
+  grid-template-columns: repeat(5, 1fr) !important;
+}
+.v6-sheet-tabs.v9-tabs-5 .v6-sheet-tab {
+  font-size: 0.72rem;
+  padding: 7px 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v9-echo-orb, .v9-breath-circle { animation: none !important; }
+}
+body.reduced-motion .v9-echo-orb,
+body.reduced-motion .v9-breath-circle { animation: none !important; }

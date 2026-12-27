@@ -1,0 +1,1080 @@
+/* ==========================================================================
+   ADAPT 6.0 — Obsidian Glass & Electric Flow Design System
+   Apple-smooth motion + matte monochrome ink + sudden electric aura bursts
+   100% original, GPU-composited, prefers-reduced-motion friendly
+   ========================================================================== */
+
+:root {
+  --v6-bg: #04060b;
+  --v6-surface: rgba(12, 16, 26, 0.72);
+  --v6-surface-solid: #0a0e18;
+  --v6-edge-top: rgba(255, 255, 255, 0.16);
+  --v6-edge-low: rgba(255, 255, 255, 0.04);
+  --v6-cyan: #00d4ff;
+  --v6-indigo: #6366f1;
+  --v6-violet: #a855f7;
+  --v6-emerald: #34d399;
+  --v6-gold: #fbbf24;
+  --v6-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v6-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Override legacy flat body background with layered depth */
+body {
+  background-color: var(--v6-bg) !important;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 18% 6%, rgba(0, 212, 255, 0.14), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 84% 12%, rgba(99, 102, 241, 0.13), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 50% 95%, rgba(168, 85, 247, 0.08), transparent 65%) !important;
+  color: #f8fafc;
+}
+
+/* Subtle architectural dot grid */
+.v6-grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(226, 232, 240, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 15%, transparent 78%);
+}
+
+/* Shared coach & proof helper controls (moved from deleted styles-v5.css) */
+.v5-proof-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #070a10;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+.v5-tone-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.v5-tone-btn {
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.5);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v5-tone-btn.active {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.16);
+  color: #f8fafc;
+}
+.v5-reason-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+.v5-reason-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: left;
+}
+.v5-reason-btn:hover { border-color: #00d4ff; }
+.v5-advice-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 3px solid #00d4ff;
+  background: rgba(0, 212, 255, 0.08);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+/* Clean non-overlapping stacking hierarchy (fixes v8 top-bar/subnav click-block bug) */
+main#main-content,
+footer.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+header.top-nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 160 !important;
+  background: rgba(4, 6, 11, 0.88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+div.app-subnav {
+  position: sticky !important;
+  top: var(--nav-h) !important;
+  z-index: 150 !important;
+}
+
+/* Scroll progress hairline under top nav */
+.v6-scroll-rail {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 165;
+  background: linear-gradient(90deg, #00d4ff, #6366f1, #a855f7);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+  pointer-events: none;
+}
+
+/* Tabular numeric precision */
+.v6-num,
+#preview-xp-badge,
+#focus-time-val,
+.xp-bar-fill {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Pure GPU Reveal Entrance (transform + opacity only, 60/120fps) ===== */
+.v6-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.6s var(--v6-ease),
+    transform 0.65s var(--v6-ease);
+}
+.v6-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.v6-reveal-d1 { transition-delay: 0.08s; }
+.v6-reveal-d2 { transition-delay: 0.16s; }
+.v6-reveal-d3 { transition-delay: 0.24s; }
+
+/* ===== Specular Obsidian Glass Cards ===== */
+.v6-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 24px;
+  background: linear-gradient(160deg, rgba(19, 25, 40, 0.92), rgba(7, 10, 18, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 18px 42px rgba(0, 0, 0, 0.42);
+  transition: transform 0.28s var(--v6-ease), border-color 0.28s var(--v6-ease);
+}
+
+.v6-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(0, 212, 255, 0.12),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.v6-glass:hover {
+  border-color: rgba(0, 212, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 28px 68px rgba(0, 0, 0, 0.6),
+    0 0 36px rgba(0, 212, 255, 0.08);
+}
+.v6-glass:hover::before {
+  opacity: 1;
+}
+
+/* ===== Upgrade existing cards inside app shell subtly ===== */
+.card,
+.card-elevated,
+.card-subtle {
+  background: linear-gradient(165deg, rgba(17, 23, 38, 0.94), rgba(8, 12, 22, 0.97)) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 14px 32px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* ===== Cinematic Hero ===== */
+.v6-hero {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  padding: 56px 0 88px;
+  overflow: hidden;
+}
+
+.v6-hero-glow {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(820px, 120vw);
+  height: min(820px, 120vw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.17) 0%, rgba(99, 102, 241, 0.09) 38%, transparent 70%);
+  animation: v6-breathe 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes v6-breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.78; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+/* Giant kinetic ghost word behind hero */
+.v6-kinetic-word {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 19vw, 15rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.055);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+/* Floating doubt whispers that fade as user scrolls */
+.v6-doubt-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.v6-doubt {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.24);
+  white-space: nowrap;
+}
+
+/* Scroll-linked Puzzle Assembly Stage */
+.v6-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+@media (min-width: 980px) {
+  .v6-hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 56px;
+  }
+}
+
+.v6-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e0f2fe;
+  background: rgba(0, 212, 255, 0.09);
+  border: 1px solid rgba(0, 212, 255, 0.28);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.14);
+  margin-bottom: 18px;
+}
+
+.v6-dot-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 12px #00d4ff;
+  animation: v6-dot 2.2s ease-in-out infinite;
+}
+@keyframes v6-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+
+.v6-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.2vw, 4.9rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #f8fafc;
+  margin-bottom: 18px;
+}
+
+.v6-grad-text {
+  background: linear-gradient(110deg, #ffffff 0%, #7dd3fc 38%, #00d4ff 68%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.v6-hero-lead {
+  font-size: clamp(1rem, 1.45vw, 1.18rem);
+  line-height: 1.62;
+  color: #9fb0c9;
+  max-width: 540px;
+  margin-bottom: 28px;
+}
+
+/* ===== Living Lone-Light + Puzzle Assembly Right Visual ===== */
+.v6-puzzle-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 440px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.v6-sigil-backdrop {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 212, 255, 0.22);
+  box-shadow: inset 0 0 60px rgba(0, 212, 255, 0.08), 0 0 60px rgba(99, 102, 241, 0.14);
+  animation: v6-spin-slow 38s linear infinite;
+}
+.v6-sigil-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px dashed rgba(165, 180, 252, 0.25);
+}
+@keyframes v6-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.v6-mosaic-assemble {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 68%;
+  aspect-ratio: 1 / 1;
+  z-index: 2;
+}
+
+.v6-shard {
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(15, 23, 42, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.6s var(--v6-ease), border-color 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.v6-shard.is-lit {
+  background: linear-gradient(145deg, rgba(0, 212, 255, 0.32), rgba(99, 102, 241, 0.26));
+  border-color: rgba(0, 212, 255, 0.65);
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.v6-shard.is-core {
+  background: radial-gradient(circle, #ffffff 0%, #38bdf8 48%, #6366f1 100%);
+  border-color: #ffffff;
+  box-shadow: 0 0 48px rgba(0, 212, 255, 0.75);
+}
+
+/* Living Momentum Orb */
+.v6-momentum-orb {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #00d4ff 38%, rgba(99, 102, 241, 0.6) 72%, transparent 100%);
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.55);
+  animation: v6-orb-pulse 4.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+body.v6-low-battery .v6-momentum-orb {
+  background: radial-gradient(circle at 35% 30%, #ecfdf5 0%, #34d399 45%, rgba(16, 185, 129, 0.45) 75%, transparent 100%);
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.42);
+  animation-duration: 7s;
+}
+@keyframes v6-orb-pulse {
+  0%, 100% { transform: scale(0.94); }
+  50% { transform: scale(1.06); }
+}
+
+/* ===== Asymmetric Editorial Bento Grid ===== */
+.v6-section {
+  position: relative;
+  padding: 96px 0;
+  content-visibility: auto;
+  contain-intrinsic-size: 420px;
+}
+
+.v6-section-head {
+  max-width: 680px;
+  margin-bottom: 44px;
+}
+
+.v6-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 820px) {
+  .v6-bento {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+  }
+  .v6-span-7 { grid-column: span 7; }
+  .v6-span-5 { grid-column: span 5; }
+  .v6-span-4 { grid-column: span 4; }
+  .v6-span-6 { grid-column: span 6; }
+  .v6-span-8 { grid-column: span 8; }
+}
+
+.v6-ghost-num {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.06);
+  letter-spacing: -0.04em;
+  margin-bottom: 10px;
+}
+
+/* Pinned 4-stage rail */
+.v6-stage-rail {
+  position: relative;
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.v6-stage-rail::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, #00d4ff, #6366f1, #34d399, #fbbf24);
+  opacity: 0.45;
+  border-radius: 99px;
+}
+.v6-stage-item {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(12, 16, 28, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.v6-stage-item::before {
+  content: '';
+  position: absolute;
+  left: -26px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--v6-bg);
+  border: 2px solid #00d4ff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+}
+
+/* ===== 6 Original Rank Crests ===== */
+.v6-crest-wrap {
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 14px;
+  box-shadow: 0 0 26px var(--crest-glow, rgba(0, 212, 255, 0.2));
+  transition: transform 0.35s var(--v6-ease), box-shadow 0.35s ease;
+}
+.v6-glass:hover .v6-crest-wrap {
+  transform: scale(1.08) translateY(-2px);
+}
+.v6-crest-svg {
+  width: 44px;
+  height: 44px;
+}
+
+/* ===== Unified Sleek Glass Command Dock ===== */
+.v6-cmd-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 160;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(8, 12, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: calc(100vw - 24px);
+}
+
+.v6-dock-btn {
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.22s var(--v6-ease), color 0.22s ease, transform 0.18s ease;
+}
+.v6-dock-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+.v6-dock-btn.is-primary {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.26), rgba(99, 102, 241, 0.34));
+  border: 1px solid rgba(0, 212, 255, 0.48);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* Keep space above mobile bottom nav when app view is active */
+body.in-app-mode .v6-cmd-dock {
+  bottom: 82px;
+}
+
+/* ===== Spring Frosted Sheet (ADAPT Core / Rewards / Player Card) ===== */
+.v6-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(2, 4, 9, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--v6-ease);
+}
+.v6-sheet-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.v6-sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 24px) scale(0.97);
+  width: min(460px, calc(100vw - 24px));
+  max-height: 82vh;
+  overflow-y: auto;
+  z-index: 201;
+  padding: 22px;
+  border-radius: 26px;
+  background: linear-gradient(170deg, rgba(14, 20, 34, 0.96), rgba(6, 9, 17, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.38s var(--v6-spring), opacity 0.28s var(--v6-ease);
+}
+.v6-sheet.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.v6-sheet-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  margin: 12px 0 16px;
+}
+.v6-sheet-tab {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 8px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.v6-sheet-tab.active {
+  background: rgba(0, 212, 255, 0.18);
+  color: #f8fafc;
+}
+
+/* ===== Expanding Geometric Sigil & Radial Impact Burst ===== */
+.v6-sigil-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+.v6-sigil-burst.is-firing {
+  animation: v6-burst-fade 0.85s var(--v6-ease) forwards;
+}
+.v6-sigil-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #00d4ff;
+  box-shadow: 0 0 40px #00d4ff, inset 0 0 24px rgba(168, 85, 247, 0.6);
+  transform: scale(0.3);
+}
+.v6-sigil-burst.is-firing .v6-sigil-ring {
+  animation: v6-ring-expand 0.8s var(--v6-ease) forwards;
+}
+.v6-sigil-rays {
+  position: absolute;
+  width: 100vmax;
+  height: 100vmax;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.16) 0deg 2deg,
+    transparent 2deg 18deg
+  );
+  mask-image: radial-gradient(circle, transparent 10%, #000 32%, transparent 62%);
+  -webkit-mask-image: radial-gradient(circle, transparent 10%, #000 32%, transparent 62%);
+  transform: scale(0.4);
+}
+.v6-sigil-burst.is-firing .v6-sigil-rays {
+  animation: v6-rays-pop 0.5s var(--v6-ease) forwards;
+}
+@keyframes v6-burst-fade {
+  0% { opacity: 1; }
+  70% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+@keyframes v6-ring-expand {
+  0% { transform: scale(0.3); opacity: 1; }
+  100% { transform: scale(11); opacity: 0; }
+}
+@keyframes v6-rays-pop {
+  0% { transform: scale(0.45); opacity: 0.9; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+/* ===== Hold-to-Fill Circular Proof Ring (Streaks-style) ===== */
+.v6-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 6px;
+}
+.v6-hold-ring-btn {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 0;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.14), rgba(10, 14, 24, 0.95));
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: transform 0.2s var(--v6-ease);
+}
+.v6-hold-ring-btn:active { transform: scale(0.95); }
+.v6-hold-ring-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.v6-hold-ring-btn svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.v6-ring-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Holographic Player Card */
+.v6-holo-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0b1222 0%, #111b33 50%, #090e1c 100%);
+  border: 1px solid rgba(0, 212, 255, 0.42);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.v6-holo-card::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 35%, rgba(0, 212, 255, 0.14) 48%, rgba(168, 85, 247, 0.14) 52%, transparent 65%);
+  animation: v6-sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes v6-sheen {
+  0%, 100% { transform: translateX(-35%) rotate(10deg); }
+  50% { transform: translateX(35%) rotate(10deg); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .v6-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .v6-hero-glow, .v6-sigil-backdrop, .v6-momentum-orb, .v6-dot-pulse, .v6-holo-card::after { animation: none !important; }
+}
+body.reduced-motion .v6-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+body.reduced-motion .v6-hero-glow,
+body.reduced-motion .v6-sigil-backdrop,
+body.reduced-motion .v6-momentum-orb,
+body.reduced-motion .v6-dot-pulse,
+body.reduced-motion .v6-holo-card::after { animation: none !important; }
+
+/* Extra bottom breathing room so dock never covers footer text */
+footer.site-footer {
+  padding-bottom: 88px !important;
+}
+
+/* ==========================================================================
+   ADAPT 6.0 — Inner App Tabs Redesign
+   (Home HQ, Quests, Face Mosaic, Focus Timer, Adaptation Engine, 90-Day Map)
+   ========================================================================== */
+
+/* Smooth Apple-style crossfade + blur reveal on tab switch */
+.app-tab:not(.hidden) {
+  animation: v6-tab-in 0.42s var(--v6-ease) both;
+}
+@keyframes v6-tab-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Give app main view breathing room above unified dock */
+#app-view.app-main {
+  padding-top: 26px !important;
+  padding-bottom: 148px !important;
+}
+
+/* Frosted obsidian sub-nav & mobile bottom bar */
+.app-subnav {
+  background: rgba(5, 8, 15, 0.94) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.subnav-pill {
+  transition: all 0.25s var(--v6-ease) !important;
+}
+.subnav-pill.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(99, 102, 241, 0.2)) !important;
+  border-color: rgba(0, 212, 255, 0.5) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.16);
+}
+.bottom-nav {
+  background: rgba(5, 8, 15, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ---------- 1. Home HQ Redesign ---------- */
+.hq-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px !important;
+  padding: 28px !important;
+  background:
+    radial-gradient(ellipse 60% 80% at 92% 18%, rgba(0, 212, 255, 0.18), transparent 62%),
+    radial-gradient(ellipse 55% 70% at 8% 90%, rgba(168, 85, 247, 0.14), transparent 64%),
+    linear-gradient(160deg, rgba(16, 22, 38, 0.9), rgba(6, 9, 17, 0.96)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 60px rgba(0, 0, 0, 0.55) !important;
+}
+
+.stat-mini {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  background: linear-gradient(160deg, rgba(16, 23, 38, 0.78), rgba(7, 10, 18, 0.92)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.28s var(--v6-ease), border-color 0.28s ease !important;
+}
+.stat-mini:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 212, 255, 0.4) !important;
+}
+.stat-mini .val {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.65rem !important;
+  background: linear-gradient(110deg, #ffffff, #bae6fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.avatar-stage {
+  border-radius: 22px !important;
+  border: 1px solid rgba(0, 212, 255, 0.28) !important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(0, 212, 255, 0.18), rgba(15, 23, 42, 0.65) 55%, #04060b 88%) !important;
+  box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.12), 0 18px 46px rgba(0, 0, 0, 0.5) !important;
+}
+
+.home-play-strip .card,
+.home-play-strip .card-elevated {
+  border-radius: 22px !important;
+  transition: transform 0.3s var(--v6-ease), border-color 0.3s ease !important;
+}
+.home-play-strip .card:hover,
+.home-play-strip .card-elevated:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 212, 255, 0.42) !important;
+}
+
+.xp-bar-track {
+  height: 10px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.xp-bar-fill {
+  background: linear-gradient(90deg, #00d4ff 0%, #6366f1 60%, #a855f7 100%) !important;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.6) !important;
+}
+
+/* ---------- 2. Quests Redesign ---------- */
+.quest-row {
+  position: relative;
+  border-radius: 16px !important;
+  padding: 15px 16px !important;
+  background: linear-gradient(155deg, rgba(14, 20, 34, 0.86), rgba(7, 10, 18, 0.94)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 10px 26px rgba(0, 0, 0, 0.32);
+  transition: transform 0.25s var(--v6-ease), border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+.quest-row:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 212, 255, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 212, 255, 0.08);
+}
+.quest-row.completed {
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  background: linear-gradient(155deg, rgba(16, 42, 36, 0.55), rgba(7, 16, 18, 0.88)) !important;
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.1);
+}
+.quest-check-btn {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  border: 2px solid rgba(0, 212, 255, 0.45) !important;
+  background: rgba(0, 212, 255, 0.06) !important;
+  transition: transform 0.2s var(--v6-ease), background 0.22s ease, box-shadow 0.25s ease !important;
+}
+.quest-check-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.45);
+}
+.quest-check-btn.done {
+  background: linear-gradient(135deg, #34d399, #00d4ff) !important;
+  border-color: #6ee7b7 !important;
+  color: #04060b !important;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.55) !important;
+}
+
+/* ---------- 3. Face Mosaic Redesign ---------- */
+.mosaic-level-pill {
+  padding: 10px 18px !important;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(168, 85, 247, 0.2)) !important;
+  border: 1px solid rgba(0, 212, 255, 0.45) !important;
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.16);
+}
+
+.mosaic-board-wrap {
+  position: relative;
+  padding: 14px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.12), rgba(7, 10, 18, 0.92) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.mosaic-board {
+  gap: 5px !important;
+  padding: 5px !important;
+  border-radius: 18px !important;
+  background: #03050a !important;
+  border: 1px solid rgba(0, 212, 255, 0.28) !important;
+  box-shadow: 0 0 38px rgba(0, 212, 255, 0.12);
+}
+.mosaic-board.is-complete {
+  box-shadow: 0 0 0 2px #fbbf24, 0 0 56px rgba(251, 191, 36, 0.42), 0 0 90px rgba(0, 212, 255, 0.22) !important;
+}
+.mosaic-piece {
+  border-radius: 10px !important;
+  transition: transform 0.28s var(--v6-ease), filter 0.35s ease, box-shadow 0.3s ease !important;
+}
+.mosaic-piece.is-locked:hover {
+  transform: scale(1.03);
+  filter: brightness(0.76) saturate(0.95) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.35);
+}
+.mosaic-piece.is-selected {
+  outline: 2.5px solid #00d4ff !important;
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.55) !important;
+}
+.mosaic-goal {
+  border-radius: 16px !important;
+  padding: 13px 14px !important;
+  background: linear-gradient(155deg, rgba(14, 20, 34, 0.85), rgba(7, 10, 18, 0.94)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: transform 0.24s var(--v6-ease), border-color 0.24s ease !important;
+}
+.mosaic-goal.is-selected {
+  border-color: rgba(0, 212, 255, 0.65) !important;
+  background: linear-gradient(155deg, rgba(0, 212, 255, 0.16), rgba(99, 102, 241, 0.14)) !important;
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.16);
+}
+.mosaic-mini-thumb {
+  border-radius: 14px !important;
+  border: 1px solid rgba(0, 212, 255, 0.42) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.18);
+}
+
+/* ---------- 4. Focus Timer Redesign ---------- */
+#tab-focus .card-elevated {
+  border-radius: 28px !important;
+  padding: 32px 24px !important;
+  border: 1px solid rgba(0, 212, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 28px 70px rgba(0, 0, 0, 0.62),
+    0 0 60px rgba(0, 212, 255, 0.08) !important;
+}
+.focus-ring-wrap {
+  width: 274px !important;
+  height: 274px !important;
+  filter: drop-shadow(0 0 26px rgba(0, 212, 255, 0.28));
+}
+.focus-ring-wrap svg {
+  overflow: visible;
+}
+#focus-ring-progress,
+#fs-focus-ring {
+  filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.75));
+  transition: stroke-dashoffset 0.55s var(--v6-ease) !important;
+}
+.focus-time {
+  font-size: 3.35rem !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.02em !important;
+  background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.focus-env-midnight {
+  background: radial-gradient(circle at 50% 38%, rgba(0, 212, 255, 0.2), rgba(7, 11, 22, 0.96) 62%, #03050a 100%) !important;
+}
+.focus-env-violet {
+  background: radial-gradient(circle at 50% 38%, rgba(168, 85, 247, 0.24), rgba(14, 10, 28, 0.96) 62%, #040309 100%) !important;
+}
+.focus-env-forest {
+  background: radial-gradient(circle at 50% 38%, rgba(52, 211, 153, 0.2), rgba(6, 20, 18, 0.96) 62%, #030807 100%) !important;
+}
+.focus-env-ember {
+  background: radial-gradient(circle at 50% 38%, rgba(251, 191, 36, 0.2), rgba(24, 13, 8, 0.96) 62%, #080403 100%) !important;
+}
+.chip {
+  transition: transform 0.2s var(--v6-ease), border-color 0.22s ease, background 0.22s ease !important;
+}
+.chip.selected, .chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.22), rgba(99, 102, 241, 0.22)) !important;
+  border-color: rgba(0, 212, 255, 0.65) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.2);
+}
+
+/* ---------- 5. Adaptation Engine, Play & 90-Day Map Polish ---------- */
+.puzzle-step-btn {
+  border-radius: 16px !important;
+  background: rgba(12, 18, 30, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  transition: transform 0.22s var(--v6-ease), border-color 0.22s ease, box-shadow 0.25s ease !important;
+}
+.puzzle-step-btn.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(99, 102, 241, 0.22)) !important;
+  border-color: #00d4ff !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.22);
+}
+.low-energy-banner {
+  border-radius: 18px !important;
+  background: linear-gradient(110deg, rgba(52, 211, 153, 0.14), rgba(0, 212, 255, 0.09)) !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+}
+.play-card, .play-hero {
+  border-radius: 22px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-tab:not(.hidden) { animation: none !important; }
+}
+body.reduced-motion .app-tab:not(.hidden) { animation: none !important; }
