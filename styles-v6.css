@@ -577,9 +577,11 @@ body.v6-low-battery .v6-momentum-orb {
   box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
 }
 
-/* Keep space above mobile bottom nav when app view is active */
-body.in-app-mode .v6-cmd-dock {
-  bottom: 82px;
+/* Keep space above mobile bottom nav only on mobile viewports */
+@media (max-width: 959px) {
+  body.in-app-mode .v6-cmd-dock {
+    bottom: 82px;
+  }
 }
 
 /* ===== Spring Frosted Sheet (ADAPT Core / Rewards / Player Card) ===== */

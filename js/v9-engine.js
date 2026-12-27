@@ -257,6 +257,26 @@
     initial.lastVisit = now;
     saveState(initial);
     applyVisualPrefs(initial);
+    // Re-mount Echo Core orb whenever main.js renders a new .avatar-stage (e.g. Home/Character tab)
+    function mountEchoOrbs() {
+      const cur = loadState();
+      document.querySelectorAll('.avatar-stage').forEach((stage) => {
+        let orb = stage.querySelector('.v9-echo-orb');
+        if (cur.echoOn && !orb) {
+          orb = document.createElement('div');
+          orb.className = 'v9-echo-orb';
+          orb.setAttribute('aria-hidden', 'true');
+          stage.appendChild(orb);
+        } else if (!cur.echoOn && orb) {
+          orb.remove();
+        }
+      });
+    }
+    const appRoot = document.getElementById('app-view');
+    if (appRoot) {
+      new MutationObserver(() => mountEchoOrbs()).observe(appRoot, { childList: true, subtree: true });
+    }
+    mountEchoOrbs();
 
     // Unified single bottom Command Dock
     const dock = document.createElement('nav');
@@ -352,7 +372,7 @@
             <div style="margin-top:4px;">${esc(getDailyBriefing(s))}</div>
             <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
               <button type="button" class="v6-dock-btn is-primary" id="v9-open-reset">Talk Me Down (60s)</button>
-              <button type="button" class="v6-dock-btn" id="v9-sidebet-btn" style="border:1px solid rgba(251,191,36,0.45);color:#fbbf24;">${s.sideBetActive ? 'Side Bet Live (2× Shard)' : 'Wager 1 Shard'}</button>
+              <button type="button" class="v6-dock-btn" id="v9-sidebet-btn" ${(!s.sideBetActive && shardBalance < 1) ? 'disabled style="opacity:0.45;border:1px solid rgba(251,191,36,0.3);color:#fbbf24;"' : 'style="border:1px solid rgba(251,191,36,0.45);color:#fbbf24;"'}>${s.sideBetActive ? 'Bet Live (Win 2 Shards)' : shardBalance < 1 ? 'Need 1 Shard to Bet' : 'Wager 1 Shard'}</button>
             </div>
           </div>
           <div class="v9-card">
@@ -567,6 +587,7 @@
         const s = loadState();
         const shop = loadShop();
         if (s.sideBetActive || s.shards - (shop.spent || 0) < 1) return;
+        s.shards -= 1;
         s.sideBetActive = true;
         saveState(s);
         if (window.ADAPT_V6_AUDIO) window.ADAPT_V6_AUDIO.click();
@@ -596,9 +617,9 @@
               stop();
               const s = loadState();
               const mult = s.comebackActive ? 2 : 1;
-              const sideBonus = s.sideBetActive ? 2 : 0;
+              const sideWin = s.sideBetActive ? 2 : 0;
               s.verifiedXp += 35 * mult;
-              s.shards += (1 * mult) + sideBonus;
+              s.shards += (1 * mult) + sideWin;
               s.verifiedCount += 1;
               s.dailyVerified += 1;
               s.arcDay = Math.min(30, s.arcDay + (s.dailyVerified === 1 ? 1 : 0));
