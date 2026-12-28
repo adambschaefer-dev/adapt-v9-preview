@@ -1,4 +1,4 @@
-const CACHE_NAME = 'adapt-v9-shell-r2';
+const CACHE_NAME = 'adapt-v9-shell-r3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,7 @@ const CORE_ASSETS = [
   './js/v6-audio.js',
   './js/v6-motion.js',
   './js/v9-audio-mixer.js',
+  './js/v9-brain.js',
   './js/v9-engine.js',
   './js/v7-theme.js',
   './js/utils.js',

@@ -287,3 +287,76 @@ html[data-theme="light"] .v9-tag.skill { color: #0071e3; }
 }
 body.reduced-motion .v9-echo-orb,
 body.reduced-motion .v9-breath-circle { animation: none !important; }
+
+/* ---------- Interactive Brain Lobes Explorer ---------- */
+.v6-sheet-tabs.v9-tabs-6 {
+  grid-template-columns: repeat(6, 1fr) !important;
+}
+.v6-sheet-tabs.v9-tabs-6 .v6-sheet-tab {
+  font-size: 0.68rem;
+  padding: 7px 1px;
+}
+
+.v9-scen-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.v9-brain-stage {
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 45%, rgba(0, 212, 255, 0.1), rgba(4, 6, 11, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 8px;
+}
+html[data-theme="light"] .v9-brain-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(0, 113, 227, 0.06), #ffffff);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.v9-brain-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.v9-brain-labels {
+  color: #cbd5e1;
+}
+html[data-theme="light"] .v9-brain-labels {
+  color: #1d1d1f;
+}
+
+.v9-lobe {
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.v9-lobe.is-dim {
+  opacity: 0.34;
+}
+.v9-lobe.is-lit {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.45));
+}
+.v9-lobe.is-selected {
+  transform: scale(1.03);
+}
+.v9-lobe:hover {
+  opacity: 0.95;
+}
+
+.v9-neural-pulse {
+  stroke-dasharray: 16 140;
+  animation: v9-neural-flow 1.4s linear infinite;
+}
+@keyframes v9-neural-flow {
+  from { stroke-dashoffset: 156; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v9-neural-pulse { animation: none !important; }
+}
+body.reduced-motion .v9-neural-pulse { animation: none !important; }

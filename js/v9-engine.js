@@ -105,6 +105,8 @@
       lastVerifyAt: 0,
       comebackActive: false,
       activePiece: '5-minute Ignition Sprint',
+      brainLobe: 'frontal',
+      brainScenario: 'focus',
       reasons: { energy: 0, focus: 0, environment: 0, fear: 0 }
     };
   }
@@ -286,6 +288,7 @@
     dock.innerHTML = `
       <button type="button" class="v6-dock-btn is-primary" data-v9-open="core">Core</button>
       <button type="button" class="v6-dock-btn" data-v9-open="coach">AI</button>
+      <button type="button" class="v6-dock-btn" data-v9-open="brain">Brain</button>
       <button type="button" class="v6-dock-btn" data-v9-open="boss">Boss</button>
       <button type="button" class="v6-dock-btn" data-v9-open="arena">Arena</button>
       <button type="button" class="v6-dock-btn" data-v9-open="rewards">Rewards</button>
@@ -441,6 +444,10 @@
             <button type="button" class="v6-dock-btn is-primary" id="v9-save-letter">Save Letter</button>
           </div>
         `;
+      } else if (activeTab === 'brain') {
+        bodyHtml = window.ADAPT_V9_BRAIN
+          ? window.ADAPT_V9_BRAIN.renderBrainHTML(s.brainLobe || 'frontal', s.brainScenario || '')
+          : '<div class="v9-card">Brain explorer loading...</div>';
       } else if (activeTab === 'boss') {
         const hpPct = Math.round((s.bossHp / boss.maxHp) * 100);
         bodyHtml = `
@@ -541,9 +548,10 @@
             <button type="button" class="v6-dock-btn" id="v9-close-sheet">Close</button>
           </div>
         </div>
-        <div class="v6-sheet-tabs v9-tabs-5" role="tablist">
+        <div class="v6-sheet-tabs v9-tabs-6" role="tablist">
           <button type="button" class="v6-sheet-tab ${activeTab === 'core' ? 'active' : ''}" data-v9-tab="core">Core</button>
           <button type="button" class="v6-sheet-tab ${activeTab === 'coach' ? 'active' : ''}" data-v9-tab="coach">AI</button>
+          <button type="button" class="v6-sheet-tab ${activeTab === 'brain' ? 'active' : ''}" data-v9-tab="brain">Brain</button>
           <button type="button" class="v6-sheet-tab ${activeTab === 'boss' ? 'active' : ''}" data-v9-tab="boss">Boss</button>
           <button type="button" class="v6-sheet-tab ${activeTab === 'arena' ? 'active' : ''}" data-v9-tab="arena">Arena</button>
           <button type="button" class="v6-sheet-tab ${activeTab === 'rewards' ? 'active' : ''}" data-v9-tab="rewards">Rewards</button>
@@ -670,6 +678,39 @@
         if (window.ADAPT_V6_AUDIO) window.ADAPT_V6_AUDIO.snap();
         renderSheet();
       });
+
+      // Brain Explorer controls
+      sheet.querySelectorAll('[data-v9-lobe]').forEach((el) => el.addEventListener('click', () => {
+        const s = loadState();
+        s.brainLobe = el.dataset.v9Lobe;
+        s.brainScenario = '';
+        saveState(s);
+        if (window.ADAPT_V6_AUDIO) window.ADAPT_V6_AUDIO.snap();
+        renderSheet();
+      }));
+      sheet.querySelectorAll('[data-v9-scen]').forEach((el) => el.addEventListener('click', () => {
+        const s = loadState();
+        const nextSc = el.dataset.v9Scen;
+        s.brainScenario = s.brainScenario === nextSc ? '' : nextSc;
+        if (s.brainScenario && window.ADAPT_V9_BRAIN) {
+          const found = window.ADAPT_V9_BRAIN.SCENARIOS.find((x) => x.id === s.brainScenario);
+          if (found && found.active[0]) s.brainLobe = found.active[0];
+        }
+        saveState(s);
+        if (window.ADAPT_V6_AUDIO) window.ADAPT_V6_AUDIO.snap();
+        renderSheet();
+      }));
+      sheet.querySelectorAll('[data-v9-brain-go]').forEach((el) => el.addEventListener('click', () => {
+        const target = el.dataset.v9BrainGo;
+        if (target === 'reset') {
+          closeSheet();
+          resetEl.classList.remove('hidden');
+        } else {
+          activeTab = target;
+          if (window.ADAPT_V6_AUDIO) window.ADAPT_V6_AUDIO.click();
+          renderSheet();
+        }
+      }));
 
       // Boss controls
       sheet.querySelector('#v9-boss-hit')?.addEventListener('click', () => {
